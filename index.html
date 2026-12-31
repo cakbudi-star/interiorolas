@@ -85,8 +85,8 @@ nav.main a:hover{background:var(--sand);color:var(--navy)}
 .btn-navy{background:var(--navy);color:#fff;box-shadow:0 10px 24px rgba(18,48,110,.3)}
 .btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
 .btn-ghost:hover{border-color:var(--green)}
-.btn-ppdb{padding:11px 22px;white-space:nowrap}
-nav.main .btn-ppdb{display:none}
+.btn-header{padding:11px 22px;white-space:nowrap}
+nav.main .btn-header{display:none}
 .burger{display:none;background:var(--navy);color:#fff;border:0;border-radius:12px;width:48px;height:48px;cursor:pointer;align-items:center;justify-content:center;flex:none}
 .burger svg{width:24px;height:24px}
 
@@ -212,32 +212,11 @@ nav.main .btn-ppdb{display:none}
 .art-e{background:linear-gradient(140deg,#e6ddf2,#cdbde6)}
 .art-f{background:linear-gradient(140deg,#d3efe9,#a9ddd2)}
 
-/* PPDB + form */
-.ppdb{background:linear-gradient(160deg,var(--sand),var(--cream))}
-@media (prefers-color-scheme:dark){.ppdb{background:linear-gradient(160deg,#182238,var(--cream))}}
-.steps{display:grid;gap:16px;margin-top:8px}
-.step{display:flex;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-sm)}
-.step b{flex:none;width:46px;height:46px;border-radius:14px;background:var(--navy);color:#fff;font-family:"Fraunces",Georgia,serif;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
-.step h3{font-size:1.08rem;margin-bottom:4px}
-.step p{color:var(--muted);font-size:.95rem}
-form.minat{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:var(--shadow)}
-form.minat h3{font-size:1.45rem;margin-bottom:8px}
-.form-note{background:#fff4e0;border:1.5px dashed var(--terra);color:#7a3c14;border-radius:14px;padding:14px 18px;font-size:.92rem;font-weight:600;margin:16px 0 22px}
-@media (prefers-color-scheme:dark){.form-note{background:#33241a;color:#f5c39a}}
 .field{margin-bottom:18px}
 .field label{display:block;font-weight:800;font-size:.92rem;margin-bottom:7px}
 .field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:13px 16px;background:var(--paper);color:var(--ink);min-height:50px}
 .field textarea{min-height:96px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(111,191,0,.25)}
-.form-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.draft-status{font-size:.88rem;color:var(--muted);font-weight:600}
-.form-result{margin-top:20px;border-radius:16px;padding:20px;display:none}
-.form-result.show{display:block}
-.form-result.ok{background:var(--green-soft);border:1.5px solid var(--green)}
-.form-result.err{background:#fde8e0;border:1.5px solid var(--terra);color:#7a2c10}
-@media (prefers-color-scheme:dark){.form-result.err{background:#382016;color:#f5bfa3}}
-.form-result pre{white-space:pre-wrap;font-family:inherit;margin:12px 0 0;background:rgba(255,255,255,.55);border-radius:12px;padding:14px;font-size:.92rem}
-@media (prefers-color-scheme:dark){.form-result pre{background:rgba(0,0,0,.3)}}
 
 /* Berita */
 .news-card{overflow:hidden;padding:0;display:flex;flex-direction:column}
@@ -381,8 +360,8 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
   @keyframes menuIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
   nav.main a{padding:13px 14px}
   .burger{display:inline-flex}
-  .btn-ppdb{display:none}
-  nav.main .btn-ppdb{display:inline-flex;margin-top:8px}
+  .btn-header{display:none}
+  nav.main .btn-header{display:inline-flex;margin-top:8px}
   .hero .wrap{grid-template-columns:1fr;gap:44px;padding:52px 0 76px}
   .hero-card{left:14px}
   .stats-grid{grid-template-columns:repeat(2,1fr)}
@@ -439,11 +418,9 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
       <a href="#karya">Karya</a>
       <a href="#berita">Berita</a>
       <a href="#kontak">Kontak</a>
-      <a class="btn btn-green btn-ppdb" href="#ppdb">PPDB</a>
-      <button class="btn btn-ghost btn-ppdb admin-open" type="button">🔐 Admin</button>
+      <button class="btn btn-ghost btn-header admin-open" type="button">🔐 Admin</button>
     </nav>
-    <a class="btn btn-green btn-ppdb" href="#ppdb">PPDB</a>
-    <button class="btn btn-ghost btn-ppdb admin-open" type="button">🔐 Admin</button>
+    <button class="btn btn-ghost btn-header admin-open" type="button">🔐 Admin</button>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="navMain" aria-label="Buka menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -454,7 +431,6 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
   <div class="ticker-track" id="tickerTrack">
     <span>Selamat datang di website Interior Rolas — Desain Interior &amp; Teknik Furnitur SMK Negeri 12 Surabaya</span>
     <span>Program pendidikan 4 tahun: merancang ruang, membangun furnitur, siap berkarya dan berwirausaha</span>
-    <span>Info PPDB: <b>[jadwal dan ketentuan PPDB akan diumumkan di sini]</b></span>
   </div>
 </div>
 
@@ -536,11 +512,11 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
       </div>
       <div>
         <div class="card sambutan reveal" style="margin-bottom:22px">
-          <div class="avatar-ph">[Foto Kepala Sekolah]</div>
+          <div class="avatar-ph">[Foto Kepala Jurusan]</div>
           <div>
-            <h3>Sambutan Kepala Sekolah</h3>
-            <p><span class="ph">[Teks sambutan kepala sekolah akan ditampilkan di sini.]</span></p>
-            <p style="margin-top:12px"><strong><span class="ph">[Nama Kepala Sekolah]</span></strong><br><span class="ph">[NIP / jabatan]</span></p>
+            <h3>Sambutan Kepala Jurusan</h3>
+            <p><span class="ph">[Teks sambutan kepala jurusan akan ditampilkan di sini.]</span></p>
+            <p style="margin-top:12px"><strong><span class="ph">[Nama Kepala Jurusan]</span></strong><br><span class="ph">[NIP / jabatan]</span></p>
           </div>
         </div>
         <div class="grid-2">
@@ -739,60 +715,6 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
   </div>
 </section>
 
-<!-- PPDB -->
-<section class="section ppdb" id="ppdb">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">PPDB</span>
-      <h2>Penerimaan Peserta Didik Baru</h2>
-      <p class="lead" id="ppdbLead">Jadwal resmi, kuota, dan ketentuan PPDB mengikuti pengumuman resmi. <span class="ph">[Jadwal PPDB · Kuota · Jalur pendaftaran]</span></p>
-    </div>
-    <div class="grid-2" style="align-items:start">
-      <div class="steps">
-        <div class="step reveal"><b>1</b><div><h3>Pelajari Jurusan</h3><p>Kenali kompetensi Desain Interior &amp; Teknik Furnitur dan prospek kariernya di halaman ini.</p></div></div>
-        <div class="step reveal"><b>2</b><div><h3>Siapkan Berkas</h3><p><span class="ph">[Daftar berkas/syarat pendaftaran akan diumumkan di sini.]</span></p></div></div>
-        <div class="step reveal"><b>3</b><div><h3>Daftar Sesuai Jadwal</h3><p><span class="ph">[Tanggal pendaftaran, tautan resmi, dan alur seleksi.]</span></p></div></div>
-        <div class="step reveal"><b>4</b><div><h3>Pengumuman &amp; Daftar Ulang</h3><p><span class="ph">[Tanggal pengumuman hasil dan ketentuan daftar ulang.]</span></p></div></div>
-      </div>
-
-      <form class="minat reveal" id="formMinat" novalidate>
-        <h3>Formulir Minat <span class="ph">(Contoh)</span></h3>
-        <div class="form-note">⚠️ Formulir contoh — <strong>belum terhubung ke database</strong>. Isian tidak terkirim ke server; gunakan untuk latihan/uji tampilan. Draf tersimpan otomatis di browser ini (localStorage) dan kembali setelah refresh — tetap tidak terkirim ke server.</div>
-        <div class="field">
-          <label for="fNama">Nama lengkap calon siswa *</label>
-          <input id="fNama" name="nama" type="text" autocomplete="name" placeholder="Contoh: [Nama calon siswa]">
-        </div>
-        <div class="field">
-          <label for="fAsal">Asal sekolah</label>
-          <input id="fAsal" name="asal" type="text" placeholder="Contoh: [SMP/MTs asal]">
-        </div>
-        <div class="field">
-          <label for="fWa">No. WhatsApp orang tua/wali *</label>
-          <input id="fWa" name="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx">
-        </div>
-        <div class="field">
-          <label for="fMinat">Bidang yang diminati</label>
-          <select id="fMinat" name="minat">
-            <option>Desain Interior</option>
-            <option>Teknik Furnitur</option>
-            <option>Produksi &amp; Finishing</option>
-            <option>Belum tahu — ingin konsultasi</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="fPesan">Pesan / pertanyaan</label>
-          <textarea id="fPesan" name="pesan" placeholder="Tulis pertanyaan seputar jurusan atau PPDB…"></textarea>
-        </div>
-        <div class="form-actions">
-          <button class="btn btn-green" type="submit">Buat Ringkasan Minat</button>
-          <button class="btn btn-ghost" type="button" id="btnHapusDraf">Hapus Draf</button>
-        </div>
-        <p class="draft-status" id="draftStatus" style="margin-top:14px" aria-live="polite">Belum ada draf.</p>
-        <div class="form-result" id="formResult" role="status" aria-live="polite"></div>
-      </form>
-    </div>
-  </div>
-</section>
 
 <!-- BERITA -->
 <section class="section" id="berita">
@@ -814,7 +736,7 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
         </article>
         <article class="card news-card reveal">
           <div class="news-top"><span class="work-cat" style="margin:0">Pengumuman</span><span class="news-date"><span class="ph">[Tanggal terbit]</span></span></div>
-          <div class="news-body"><h3><span class="ph">[Judul pengumuman PPDB / sekolah]</span></h3><p><span class="ph">[Ringkasan pengumuman akan ditampilkan di sini.]</span></p></div>
+          <div class="news-body"><h3><span class="ph">[Judul pengumuman sekolah]</span></h3><p><span class="ph">[Ringkasan pengumuman akan ditampilkan di sini.]</span></p></div>
         </article>
       </div>
       <div class="card reveal">
@@ -836,7 +758,7 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
     <div class="section-head reveal">
       <span class="eyebrow">Kontak</span>
       <h2>Hubungi Kami</h2>
-      <p class="lead">Pertanyaan seputar jurusan dan PPDB dapat disampaikan melalui kontak resmi berikut. <span class="ph">[Lengkapi kontak resmi]</span></p>
+      <p class="lead">Pertanyaan seputar jurusan dapat disampaikan melalui kontak resmi berikut. <span class="ph">[Lengkapi kontak resmi]</span></p>
     </div>
     <div class="kontak-grid">
       <div class="card reveal">
@@ -899,7 +821,6 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
       <div>
         <h4>Informasi</h4>
         <ul class="footer-links">
-          <li><a href="#ppdb">PPDB</a></li>
           <li><a href="#kontak">Kontak</a></li>
           <li><button class="footer-admin admin-open" type="button">🔐 Admin — Kelola Website</button></li>
           <li><a href="https://smkn12surabaya.sch.id/pages/main/pages-603c65e5857b1/konsentrasi-keahlian-desain-interior-&amp;-teknik-furnitur" target="_blank" rel="noopener">Halaman Jurusan di SMKN 12 ↗</a></li>
@@ -1088,7 +1009,7 @@ var DEFAULT_STATE={
   berita:[
     {cat:"Berita",date:"[Tanggal terbit]",title:"[Judul berita kegiatan jurusan]",desc:"[Ringkasan berita akan ditampilkan di sini.]",img:""},
     {cat:"Pameran",date:"[Tanggal terbit]",title:"[Judul berita pameran karya siswa]",desc:"[Ringkasan berita akan ditampilkan di sini.]",img:""},
-    {cat:"Pengumuman",date:"[Tanggal terbit]",title:"[Judul pengumuman PPDB / sekolah]",desc:"[Ringkasan pengumuman akan ditampilkan di sini.]",img:""}
+    {cat:"Pengumuman",date:"[Tanggal terbit]",title:"[Judul pengumuman sekolah]",desc:"[Ringkasan pengumuman akan ditampilkan di sini.]",img:""}
   ],
   agenda:[
     {day:"[--]",month:"[Bln]",title:"[Nama agenda]",desc:"[Waktu · Tempat · Keterangan]"},
@@ -1096,13 +1017,12 @@ var DEFAULT_STATE={
     {day:"[--]",month:"[Bln]",title:"[Nama agenda]",desc:"[Waktu · Tempat · Keterangan]"},
     {day:"[--]",month:"[Bln]",title:"[Nama agenda]",desc:"[Waktu · Tempat · Keterangan]"}
   ],
-  ppdbLead:"Jadwal resmi, kuota, dan ketentuan PPDB mengikuti pengumuman resmi. [Jadwal PPDB · Kuota · Jalur pendaftaran]",
   kontak:{alamat:"[Alamat lengkap sekolah, kota, kode pos]",telp:"[Nomor telepon & WhatsApp resmi]",email:"[email@interiorolas.sch.id]",jam:"[Hari dan jam layanan tata usaha]"}
 };
 function clone(o){return JSON.parse(JSON.stringify(o))}
 
 /* ===== PENYIMPANAN LOKAL (localStorage, fallback aman) ===== */
-var LS_CONTENT="interiorolas.content.v1", LS_DRAFT="interiorolas.ppdbDraft.v1";
+var LS_CONTENT="interiorolas.content.v1";
 function lsGet(key){ try{ return window.localStorage.getItem(key); }catch(e){ return null; } }
 function lsSet(key,value){
   try{ window.localStorage.setItem(key,value); return {ok:true}; }
@@ -1176,7 +1096,6 @@ function renderTexts(){
   $("#misiText").textContent=state.misi;
   $("#jurusanIntro").textContent=state.jurusanIntro;
   $$(".panel-desc").forEach(function(el){var i=+el.getAttribute("data-idx"); if(state.jurusanDesc[i]!=null)el.textContent=state.jurusanDesc[i];});
-  $("#ppdbLead").textContent=state.ppdbLead;
   $("#kontakAlamat").textContent=state.kontak.alamat;
   $("#kontakTelp").textContent=state.kontak.telp;
   $("#kontakEmail").textContent=state.kontak.email;
@@ -1312,75 +1231,11 @@ $("#lbClose").addEventListener("click",closeLightbox);
 $("[data-lb-close]").addEventListener("click",closeLightbox);
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!lb.hidden)closeLightbox(); });
 
-/* Formulir minat PPDB (contoh, draf menetap di localStorage browser ini) */
-var form=$("#formMinat"), draftStatus=$("#draftStatus"), formResult=$("#formResult");
-var ppdbDraft={};
-(function restoreDraft(){
-  var raw=lsGet(LS_DRAFT);
-  if(!raw)return;
-  try{
-    var d=JSON.parse(raw);
-    if(!d||typeof d!=="object")return;
-    var restored=false;
-    $$("input,select,textarea",form).forEach(function(el){
-      if(typeof d[el.name]==="string"&&d[el.name]!==""){ el.value=d[el.name]; ppdbDraft[el.name]=d[el.name]; restored=true; }
-    });
-    if(restored)draftStatus.textContent="✏️ Draf dipulihkan dari browser ini — lanjutkan isian, tersimpan otomatis.";
-  }catch(e){ /* draf rusak: abaikan */ }
-})();
-function saveDraft(){
-  var r=lsSet(LS_DRAFT,JSON.stringify(ppdbDraft));
-  if(r.ok){
-    draftStatus.textContent="✏️ Draf tersimpan di browser ini · "+new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" WIB";
-  }else if(r.quota){
-    draftStatus.textContent="⚠️ Penyimpanan browser penuh — draf belum tersimpan. Hapus data/gambar lama di browser ini agar draf bisa tersimpan.";
-  }else{
-    draftStatus.textContent="⚠️ localStorage tidak tersedia — draf hanya ada selama sesi ini dibuka.";
-  }
-}
-$$("input,select,textarea",form).forEach(function(el){
-  el.addEventListener("input",function(){ ppdbDraft[el.name]=el.value; saveDraft(); });
-  el.addEventListener("change",function(){ ppdbDraft[el.name]=el.value; saveDraft(); });
-});
-function clearPpdbDraft(){
-  form.reset(); ppdbDraft={}; lsRemove(LS_DRAFT);
-  formResult.className="form-result"; formResult.innerHTML="";
-}
-$("#btnHapusDraf").addEventListener("click",function(){
-  clearPpdbDraft();
-  draftStatus.textContent="Draf dihapus.";
-  toast("🗑️ Draf formulir <b>dihapus</b>");
-});
-form.addEventListener("submit",function(e){
-  e.preventDefault();
-  var nama=$("#fNama").value.trim(), wa=$("#fWa").value.trim();
-  if(!nama||wa.replace(/\D/g,"").length<9){
-    formResult.className="form-result show err";
-    formResult.innerHTML="<strong>Belum lengkap.</strong> Isi nama lengkap dan nomor WhatsApp yang valid (minimal 9 digit).";
-    toast("⚠️ Formulir belum lengkap");
-    return;
-  }
-  var ringkasan="FORMULIR MINAT PPDB — Interior Rolas (contoh, belum terkirim)\n"
-    +"Nama: "+nama+"\nAsal sekolah: "+($("#fAsal").value.trim()||"-")
-    +"\nWhatsApp: "+wa+"\nBidang diminati: "+$("#fMinat").value
-    +"\nPesan: "+($("#fPesan").value.trim()||"-");
-  formResult.className="form-result show ok";
-  formResult.innerHTML="<strong>✅ Ringkasan minat berhasil dibuat.</strong> Ingat: formulir contoh ini belum terhubung ke database, jadi data belum terkirim ke sekolah."
-    +"<pre>"+esc(ringkasan)+"</pre>"
-    +'<button class="btn btn-navy btn-sm" type="button" id="btnSalin" style="margin-top:14px">📋 Salin Ringkasan</button>';
-  toast("✅ Ringkasan minat <b>berhasil dibuat</b>");
-  $("#btnSalin").addEventListener("click",function(){
-    function done(){toast("📋 Ringkasan <b>tersalin</b>")}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ringkasan).then(done,function(){toast("⚠️ Gagal menyalin, salin manual dari kotak ringkasan")});}
-    else toast("⚠️ Salin manual dari kotak ringkasan");
-  });
-});
-
 /* ===== ADMIN ===== */
 var adminLogged=false, adminTab="beranda", adminDraft={}, editIdx={};
 var ADMIN_TABS=[
   ["beranda","🏠 Beranda"],["profil","🏫 Profil"],["jurusan","🛋️ Jurusan"],["fasilitas","🧰 Fasilitas"],
-  ["galeri","🖼️ Galeri"],["berita","📰 Berita"],["ppdb","🎓 PPDB"],["kontak","📞 Kontak"],["data","💾 Data"]
+  ["galeri","🖼️ Galeri"],["berita","📰 Berita"],["kontak","📞 Kontak"],["data","💾 Data"]
 ];
 var COLLECTIONS={
   slides:{label:"Gambar Slider Hero",fields:[
@@ -1680,11 +1535,6 @@ function renderAdminPanel(){
     $("#adminPanel").appendChild(extra);
     collectionInto($("#agendaAdmin"),"agenda");
   }
-  else if(adminTab==="ppdb"){
-    textPanel("PPDB","Info jadwal, kuota, dan ketentuan PPDB di halaman utama.",
-      fieldHTML("a_ppdbLead","Info PPDB",state.ppdbLead,"textarea"),
-      function(){state.ppdbLead=val("a_ppdbLead");});
-  }
   else if(adminTab==="kontak"){
     textPanel("Kontak","Alamat, telepon/WhatsApp, email, dan jam layanan.",
       fieldHTML("a_alamat","Alamat",state.kontak.alamat,"textarea")
@@ -1758,11 +1608,9 @@ function dataPanel(){
     saveLocalAndToast("🔑 PIN admin <b>berhasil diganti</b> dan tersimpan di browser ini.");
   });
   $("#btnReset").addEventListener("click",function(){
-    askConfirm("Reset ke bawaan?","Seluruh perubahan teks, gambar, galeri, dan berita kembali ke placeholder awal. Data lokal di browser ini (termasuk draf formulir PPDB) dihapus dan PIN kembali ke PIN awal.",function(){
+    askConfirm("Reset ke bawaan?","Seluruh perubahan teks, gambar, galeri, dan berita kembali ke placeholder awal. Data lokal di browser ini dihapus dan PIN kembali ke PIN awal.",function(){
       state=clone(DEFAULT_STATE); editIdx={}; adminDraft={}; slideIdx=0;
       lsRemove(LS_CONTENT);
-      clearPpdbDraft();
-      draftStatus.textContent="Belum ada draf.";
       renderAll(); renderAdminPanel(); refreshAdminModeUI();
       toast("↩️ Web kembali ke <b>bawaan</b>, data lokal dihapus");
     });
