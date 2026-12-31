@@ -389,6 +389,48 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
   .stat .num{font-size:1.6rem}
   .sambutan{flex-direction:column}
 }
+
+/* Waktu & jam live */
+.topbar .clock{background:rgba(111,191,0,.18);border:1px solid rgba(155,225,93,.55);color:#fff;font-weight:800;padding:5px 14px;border-radius:999px;font-size:.92rem}
+.hero-datetime{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:18px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:var(--shadow-sm);max-width:520px}
+.hero-datetime .hd-label{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green-2)}
+@media (prefers-color-scheme:dark){.hero-datetime .hd-label{color:#9be15d}}
+.hero-datetime .hd-date{font-weight:800;color:var(--ink)}
+.hero-datetime .hd-time{font-size:1.35rem;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1}
+@media (prefers-color-scheme:dark){.hero-datetime .hd-time{color:#cfe0ff}}
+.hero-datetime .hd-zone{font-weight:800;color:var(--muted);font-size:.85rem}
+
+/* Chatbot Tanya Rolas */
+.chat-fab{position:fixed;right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:290;display:inline-flex;align-items:center;gap:9px;background:var(--green);color:#122b00;border:0;border-radius:999px;padding:14px 22px;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 14px 34px rgba(18,48,110,.35);transition:transform .18s}
+.chat-fab:hover{transform:translateY(-2px)}
+.chat-fab .chat-ico{font-size:1.25rem;line-height:1}
+.chat-panel{position:fixed;right:20px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:290;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100dvh - 120px));background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow);display:none;flex-direction:column;overflow:hidden}
+.chat-panel.open{display:flex;animation:menuIn .25s ease}
+.chat-head{background:var(--navy-2);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
+.chat-head .chat-ava{width:42px;height:42px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex:none}
+.chat-head h3{color:#fff;font-size:1.08rem}
+.chat-head p{color:#bcd0f5;font-size:.82rem;line-height:1.35}
+.chat-close{margin-left:auto;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1rem;flex:none}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--paper)}
+.chat-msg{max-width:86%;padding:11px 15px;border-radius:16px;line-height:1.55;font-size:.95rem;white-space:pre-line;word-wrap:break-word}
+.chat-msg.bot{background:var(--green-soft);color:var(--ink);border-bottom-left-radius:4px;align-self:flex-start}
+.chat-msg.user{background:var(--navy);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chat-msg a{font-weight:800;text-decoration:underline}
+.chat-typing{align-self:flex-start;background:var(--green-soft);border-radius:16px;border-bottom-left-radius:4px;padding:12px 16px;display:flex;gap:5px}
+.chat-typing i{width:8px;height:8px;border-radius:50%;background:var(--green-2);animation:pulse 1s infinite}
+.chat-typing i:nth-child(2){animation-delay:.18s}.chat-typing i:nth-child(3){animation-delay:.36s}
+.chat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 4px;background:var(--paper)}
+.chat-chip{background:var(--card);border:1.5px solid var(--green);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.86rem;cursor:pointer;min-height:36px}
+.chat-chip:hover{background:var(--green-soft)}
+.chat-form{display:flex;gap:9px;padding:12px 14px 14px;background:var(--paper);border-top:1px solid var(--line)}
+.chat-form input{flex:1;min-width:0;border:2px solid var(--line);border-radius:999px;padding:11px 17px;background:var(--card);color:var(--ink);font-size:1rem}
+.chat-form input:focus{outline:none;border-color:var(--green)}
+.chat-send{background:var(--green);color:#122b00;border:0;border-radius:50%;width:48px;height:48px;flex:none;cursor:pointer;font-size:1.15rem;font-weight:900}
+@media (max-width:640px){
+  .chat-fab{right:14px;padding:13px 18px}
+  .chat-panel{right:8px;left:8px;width:auto;bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .hero-datetime{max-width:none}
+}
 </style>
 </head>
 <body>
@@ -396,8 +438,8 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
 
 <div class="topbar">
   <div class="wrap">
-    <div class="domain">🌐 interior<span>olas</span>.sch.id &nbsp;·&nbsp; <span class="ph">[email@interiorolas.sch.id]</span></div>
-    <div class="clock"><span class="dot-live" aria-hidden="true"></span><span id="clock">Memuat waktu…</span></div>
+    <div class="domain">🌐 interior<span>olas</span>.sch.id &nbsp;·&nbsp; <a href="mailto:humas@interiorolas.sch.id" style="color:#9be15d;font-weight:700;text-decoration:none">✉️ humas@interiorolas.sch.id</a></div>
+    <div class="clock"><span class="dot-live" aria-hidden="true"></span><span aria-hidden="true">🕐</span><span id="clock">Memuat waktu…</span></div>
   </div>
 </div>
 
@@ -440,6 +482,10 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
   <div class="wrap">
     <div>
       <span class="hero-badge"><i></i> Konsentrasi Keahlian · Program 4 Tahun</span>
+      <div class="hero-datetime" aria-label="Tanggal dan jam saat ini">
+        <span><span class="hd-label">📅 Hari &amp; Tanggal</span><br><span class="hd-date" id="heroDate">Memuat…</span></span>
+        <span><span class="hd-label">🕐 Jam Sekarang</span><br><span class="hd-time" id="heroTime">--:--:--</span> <span class="hd-zone">WIB</span></span>
+      </div>
       <h1 id="heroTitle">Merancang <span class="hl">Ruang</span>,<br>Membangun <span class="hl2">Furnitur</span>,<br>Siap Berkarya.</h1>
       <p class="hero-desc" id="heroDesc">Desain Interior &amp; Teknik Furnitur adalah jurusan dengan program pendidikan <strong>4 tahun</strong>. Lulusan diarahkan mampu bekerja mandiri sebagai pengawas dan operator, terampil, serta berwirausaha di industri kreatif interior dan furnitur.</p>
       <div class="hero-cta">
@@ -772,7 +818,7 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
         </div>
         <div class="contact-item">
           <div class="icon-badge"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
-          <div><strong>Email</strong><p id="kontakEmail"><span class="ph">[email@interiorolas.sch.id]</span></p></div>
+          <div><strong>Email</strong><p id="kontakEmail"><a href="mailto:humas@interiorolas.sch.id" style="color:#9be15d;font-weight:700;text-decoration:none">✉️ humas@interiorolas.sch.id</a></p></div>
         </div>
         <div class="contact-item">
           <div class="icon-badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
@@ -806,7 +852,7 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
           </span>
         </div>
         <p>Merancang ruang, membangun furnitur, siap berkarya dan berwirausaha di industri kreatif.</p>
-        <p style="margin-top:12px"><span class="ph">[Alamat singkat]</span> · <span class="ph">[email@interiorolas.sch.id]</span></p>
+        <p style="margin-top:12px"><span class="ph">[Alamat singkat]</span> · <a href="mailto:humas@interiorolas.sch.id" style="color:#9be15d;font-weight:700;text-decoration:none">✉️ humas@interiorolas.sch.id</a></p>
       </div>
       <div>
         <h4>Menu</h4>
@@ -850,6 +896,23 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
   </figure>
 </div>
 
+
+<!-- CHATBOT -->
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel"><span class="chat-ico" aria-hidden="true">💬</span> Tanya Rolas</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Chatbot Interior Rolas">
+  <div class="chat-head">
+    <div class="chat-ava" aria-hidden="true">🛋️</div>
+    <div><h3>Tanya Rolas</h3><p>Asisten Interior Rolas · <span id="chatClock">WIB</span></p></div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Tutup chatbot">✕</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Tulis pertanyaan…" autocomplete="off" aria-label="Tulis pertanyaan untuk chatbot">
+    <button class="chat-send" type="submit" aria-label="Kirim pertanyaan">➤</button>
+  </form>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- ADMIN -->
@@ -873,7 +936,7 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
       <h3 style="font-size:1.5rem">Masuk Admin</h3>
       <p style="color:var(--muted);margin-top:8px" id="pinHint">Masukkan PIN admin. PIN awal: <strong>123456</strong> — segera ganti di tab Data setelah masuk.</p>
       <div id="emailField" style="display:none;text-align:left">
-        <label for="emailInput" style="font-weight:800;font-size:.92rem">Email Admin (Supabase Auth)</label>
+        <label for="emailInput" style="font-weight:800;font-size:.92rem">Email Admin</label>
         <input id="emailInput" type="email" autocomplete="username" placeholder="admin@interiorolas.sch.id" style="font-size:1rem;letter-spacing:normal;text-align:left;margin:8px 0 4px">
       </div>
       <label for="pinInput" id="pinLabel" style="position:absolute;left:-9999px">PIN Admin</label>
@@ -900,7 +963,7 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
   </div>
 </div>
 
-<!-- Konfigurasi Supabase opsional. Isi supabaseUrl + anon/publishable key untuk
+<!-- Konfigurasi online opsional. Isi supabaseUrl + anon/publishable key untuk
      mengaktifkan admin online; kosong/tidak ada = mode lokal (localStorage).
      Format: window.INTERIOROLAS_CONFIG={supabaseUrl:"",supabaseAnonKey:"",contentId:"main",storageBucket:"interiorolas-images"};
      JANGAN PERNAH menaruh service-role key di config.
@@ -1017,7 +1080,7 @@ var DEFAULT_STATE={
     {day:"[--]",month:"[Bln]",title:"[Nama agenda]",desc:"[Waktu · Tempat · Keterangan]"},
     {day:"[--]",month:"[Bln]",title:"[Nama agenda]",desc:"[Waktu · Tempat · Keterangan]"}
   ],
-  kontak:{alamat:"[Alamat lengkap sekolah, kota, kode pos]",telp:"[Nomor telepon & WhatsApp resmi]",email:"[email@interiorolas.sch.id]",jam:"[Hari dan jam layanan tata usaha]"}
+  kontak:{alamat:"[Alamat lengkap sekolah, kota, kode pos]",telp:"[Nomor telepon & WhatsApp resmi]",email:"humas@interiorolas.sch.id",jam:"[Hari dan jam layanan tata usaha]"}
 };
 function clone(o){return JSON.parse(JSON.stringify(o))}
 
@@ -1068,7 +1131,7 @@ function saveLocalAndToast(successMsg){
   if(persistState())toast(successMsg);
 }
 
-/* ===== KONFIGURASI SUPABASE OPSIONAL (config.js) =====
+/* ===== KONFIGURASI ONLINE OPSIONAL (config.js) =====
    Hanya anon/publishable key. Jangan pernah memakai service-role key di browser. */
 var CFG=(typeof window!=="undefined"&&window.INTERIOROLAS_CONFIG&&typeof window.INTERIOROLAS_CONFIG==="object")?window.INTERIOROLAS_CONFIG:{};
 var SUPA_URL=String(CFG.supabaseUrl||"").trim().replace(/\/+$/,"");
@@ -1078,9 +1141,9 @@ var SUPA_BUCKET=String(CFG.storageBucket||"interiorolas-images").trim()||"interi
 var supaConfigured=!!(SUPA_URL&&SUPA_KEY);
 var supaClient=null, supaUser=null, supaMode=supaConfigured?"connecting":"local", supaEmpty=false;
 function supaStatusText(){
-  if(supaMode==="connected")return supaEmpty?"Supabase terhubung (konten online masih kosong, memakai data lokal)":"Supabase terhubung";
-  if(supaMode==="connecting")return "Menghubungkan ke Supabase…";
-  if(supaMode==="failed")return "Supabase gagal terhubung — memakai data lokal";
+  if(supaMode==="connected")return supaEmpty?"Terhubung online (konten online masih kosong, memakai data lokal)":"Terhubung online";
+  if(supaMode==="connecting")return "Menghubungkan online…";
+  if(supaMode==="failed")return "Koneksi online gagal — memakai data lokal";
   return "Lokal (tersimpan di browser ini)";
 }
 
@@ -1280,24 +1343,24 @@ $("#adminLogout").addEventListener("click",function(){
 });
 function tryLogin(){
   var btn=$("#pinSubmit");
-  if(supaConfigured&&supaMode==="connecting"){ toast("⏳ Masih menghubungkan ke Supabase, tunggu sebentar…"); return; }
+  if(supaConfigured&&supaMode==="connecting"){ toast("⏳ Masih menghubungkan online, tunggu sebentar…"); return; }
   if(supaClient){
     var email=$("#emailInput").value.trim(), password=$("#pinInput").value;
-    if(!email||!password){ toast("⚠️ Isi email dan password admin Supabase"); return; }
+    if(!email||!password){ toast("⚠️ Isi email dan password admin"); return; }
     btn.disabled=true; btn.textContent="Masuk…";
     supaClient.auth.signInWithPassword({email:email,password:password}).then(function(res){
       btn.disabled=false; btn.textContent="Masuk Dashboard";
       if(res.error||!res.data||!res.data.user){
-        toast("⛔ Login Supabase gagal: "+esc(res.error?res.error.message:"email/password salah"),6000);
+        toast("⛔ Login admin gagal: "+esc(res.error?res.error.message:"email/password salah"),6000);
         $("#pinInput").select(); return;
       }
       supaUser=res.data.user; adminLogged=true;
       $("#pinInput").value="";
       refreshAdminModeUI(); showDash();
-      toast("✅ Selamat datang, <b>Admin</b> · Supabase terhubung");
+      toast("✅ Selamat datang, <b>Admin</b> · Terhubung online");
     }).catch(function(err){
       btn.disabled=false; btn.textContent="Masuk Dashboard";
-      toast("⛔ Login Supabase gagal: "+esc(err&&err.message?err.message:err),6000);
+      toast("⛔ Login admin gagal: "+esc(err&&err.message?err.message:err),6000);
     });
     return;
   }
@@ -1330,8 +1393,8 @@ function showDash(){
 
 function localNoteHTML(){
   var online=supaClient
-    ? ' Setelah login, klik <strong>☁️ Simpan Online</strong> agar perubahan tampil untuk semua pengunjung; gambar terunggah ke bucket <strong>'+esc(SUPA_BUCKET)+'</strong>.'
-    : ' Untuk tampil di semua perangkat, isi <strong>config.js</strong> (sejajar index.html, atau data:application/javascript;base64,Ly8gS29uZmlndXJhc2kgSW50ZXJpb3IgUm9sYXMgKGludGVyaW9yb2xhcy5zY2guaWQpCi8vIElzaSBzdXBhYmFzZVVybCArIHN1cGFiYXNlQW5vbktleSAoYW5vbi9wdWJsaXNoYWJsZSBrZXkpIHVudHVrIG1lbmdha3RpZmthbgovLyBhZG1pbiBvbmxpbmUgU3VwYWJhc2UuIEtvc29uZyA9IG1vZGUgbG9rYWwgKGxvY2FsU3RvcmFnZSBkaSBicm93c2VyIGluaSkuCi8vIEpBTkdBTiBQRVJOQUggbWVuYXJ1aCBzZXJ2aWNlLXJvbGUga2V5IGRpIGZpbGUgaW5pLgp3aW5kb3cuSU5URVJJT1JPTEFTX0NPTkZJRyA9IHsKICBzdXBhYmFzZVVybDogIiIsCiAgc3VwYWJhc2VBbm9uS2V5OiAiIiwKICBjb250ZW50SWQ6ICJtYWluIiwKICBzdG9yYWdlQnVja2V0OiAiaW50ZXJpb3JvbGFzLWltYWdlcyIKfTsK) dengan Supabase URL + anon key saat deploy.';
+    ? ' Setelah login, klik <strong>☁️ Simpan Online</strong> agar perubahan tampil untuk semua pengunjung.'
+    : ' Untuk tampil di semua perangkat, hubungi pengelola website.';
   return '<div class="admin-note">ℹ️ <strong>Mode: '+esc(supaStatusText())+'.</strong> Setiap klik Simpan, perubahan tersimpan di browser ini (localStorage) dan tetap tampil setelah refresh.'+online+' <strong>Ekspor Data JSON</strong> di tab Data tetap tersedia sebagai cadangan — terutama bila penyimpanan browser penuh karena gambar.</div>';
 }
 
@@ -1379,7 +1442,7 @@ function compressImage(file){
         c.toBlob(function(blob){
           if(!blob){resolve(dataUrl);return;}
           uploadImageBlob(blob).then(function(publicUrl){resolve(publicUrl);})
-            .catch(function(){ toast("⚠️ Unggah gambar ke Supabase gagal — gambar disimpan lokal dulu, coba lagi lewat ☁️ Simpan Online.",7000); resolve(dataUrl); });
+            .catch(function(){ toast("⚠️ Unggah gambar online gagal — gambar disimpan lokal dulu, coba lagi lewat ☁️ Simpan Online.",7000); resolve(dataUrl); });
         },"image/jpeg",0.82);
       }else{
         resolve(dataUrl);
@@ -1560,9 +1623,9 @@ function dataPanel(){
     +'<div class="card" style="box-shadow:none"><h3>⬇️ Ekspor Data JSON</h3><p>Unduh seluruh isi web (teks + gambar) sebagai satu file cadangan. Simpan baik-baik — file ini juga memuat PIN admin.</p><button class="btn btn-navy" id="btnExport" type="button" style="margin-top:16px">Ekspor Data</button></div>'
     +'<div class="card" style="box-shadow:none"><h3>⬆️ Impor Data JSON</h3><p>Muat kembali file hasil ekspor untuk memulihkan isi web.</p><div class="field" style="margin-top:14px"><label for="importFile">Pilih file JSON</label><input id="importFile" type="file" accept=".json,application/json"></div></div>'
     +"</div>"
-    +'<div class="card" style="box-shadow:none;margin-top:22px"><h3>☁️ Koneksi Supabase (Admin Online)</h3>'
-    +'<p>Status: <strong id="supabaseStatus">'+esc(supaStatusText())+'</strong></p>'
-    +'<p style="margin-top:8px">Aktifkan saat deploy (GitHub/Vercel) dengan file <strong>config.js</strong> sejajar index.html (atau data:application/javascript;base64,Ly8gS29uZmlndXJhc2kgSW50ZXJpb3IgUm9sYXMgKGludGVyaW9yb2xhcy5zY2guaWQpCi8vIElzaSBzdXBhYmFzZVVybCArIHN1cGFiYXNlQW5vbktleSAoYW5vbi9wdWJsaXNoYWJsZSBrZXkpIHVudHVrIG1lbmdha3RpZmthbgovLyBhZG1pbiBvbmxpbmUgU3VwYWJhc2UuIEtvc29uZyA9IG1vZGUgbG9rYWwgKGxvY2FsU3RvcmFnZSBkaSBicm93c2VyIGluaSkuCi8vIEpBTkdBTiBQRVJOQUggbWVuYXJ1aCBzZXJ2aWNlLXJvbGUga2V5IGRpIGZpbGUgaW5pLgp3aW5kb3cuSU5URVJJT1JPTEFTX0NPTkZJRyA9IHsKICBzdXBhYmFzZVVybDogIiIsCiAgc3VwYWJhc2VBbm9uS2V5OiAiIiwKICBjb250ZW50SWQ6ICJtYWluIiwKICBzdG9yYWdlQnVja2V0OiAiaW50ZXJpb3JvbGFzLWltYWdlcyIKfTsK) berisi <code>window.INTERIOROLAS_CONFIG={supabaseUrl:"…",supabaseAnonKey:"…",contentId:"main",storageBucket:"interiorolas-images"}</code>. Konten publik dibaca dari tabel <strong>site_content</strong> (id=main, kolom data JSON); gambar diunggah ke bucket <strong>interiorolas-images</strong>. Hanya pakai anon/publishable key — <strong>jangan pernah service-role key</strong>. Login admin memakai email+password Supabase Auth; tanpa config, login tetap PIN lokal dan semua perubahan tersimpan di browser ini.</p></div>'
+    +'<div class="card" style="box-shadow:none;margin-top:22px"><h3>☁️ Koneksi Online (Admin)</h3>'
+    +'<p>Status: <strong id="onlineStatus">'+esc(supaStatusText())+'</strong></p>'
+    +'<p style="margin-top:8px">Login admin memakai email + password. Setelah mengubah isi web, klik <strong>☁️ Simpan Online</strong> agar perubahan tampil untuk semua pengunjung.</p></div>'
     +'<h3 style="font-size:1.2rem;margin:30px 0 14px">🔑 Ganti PIN Admin</h3>'
     +fieldHTML("a_pinLama","PIN saat ini","")
     +fieldHTML("a_pinBaru","PIN baru (minimal 6 angka)","")
@@ -1633,16 +1696,16 @@ $("#confirmYes").addEventListener("click",function(){
   confirmCb=null;
 });
 
-/* ===== SUPABASE (opsional, aktif bila config.js terisi) ===== */
+/* ===== ONLINE (opsional, aktif bila config.js terisi) ===== */
 function refreshAdminModeUI(){
   var mode=$("#adminMode");
   if(mode)mode.textContent="Kelola teks, gambar, galeri, dan berita website · Mode: "+supaStatusText();
-  var st=$("#supabaseStatus");
+  var st=$("#onlineStatus");
   if(st)st.textContent=supaStatusText();
   var emailField=$("#emailField"), hint=$("#pinHint"), pin=$("#pinInput"), label=$("#pinLabel");
   if(supaClient){
     if(emailField)emailField.style.display="block";
-    if(hint)hint.innerHTML="Masuk dengan <strong>email + password Supabase Auth</strong> admin. Mode: "+esc(supaStatusText())+".";
+    if(hint)hint.innerHTML="Masuk dengan <strong>email + password</strong> admin. Mode: "+esc(supaStatusText())+".";
     if(label)label.textContent="Password Admin";
     if(pin){pin.removeAttribute("inputmode");pin.removeAttribute("maxlength");pin.placeholder="Password admin";}
   }else{
@@ -1650,8 +1713,8 @@ function refreshAdminModeUI(){
     if(label)label.textContent="PIN Admin";
     if(pin){pin.setAttribute("inputmode","numeric");pin.setAttribute("maxlength","12");pin.placeholder="••••••";}
     if(hint){
-      if(supaConfigured&&supaMode==="connecting")hint.innerHTML="Menghubungkan ke Supabase…";
-      else if(supaConfigured&&supaMode==="failed")hint.innerHTML="Supabase gagal terhubung — masuk memakai <strong>PIN lokal</strong> di browser ini.";
+      if(supaConfigured&&supaMode==="connecting")hint.innerHTML="Menghubungkan online…";
+      else if(supaConfigured&&supaMode==="failed")hint.innerHTML="Koneksi online gagal — masuk memakai <strong>PIN lokal</strong> di browser ini.";
       else if(state.pin!==DEFAULT_STATE.pin)hint.innerHTML="Masukkan <strong>PIN admin</strong> yang sudah diganti di browser ini.";
       else hint.innerHTML="Masukkan PIN admin. PIN awal: <strong>123456</strong> — segera ganti di tab Data setelah masuk.";
     }
@@ -1665,10 +1728,10 @@ function loadSupabaseLib(){
   return new Promise(function(resolve,reject){
     if(window.supabase&&window.supabase.createClient)return resolve();
     var sc=document.createElement("script");
-    var timer=setTimeout(function(){reject(new Error("CDN Supabase tidak merespons"));},12000);
+    var timer=setTimeout(function(){reject(new Error("Koneksi online tidak merespons"));},12000);
     sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
-    sc.onload=function(){clearTimeout(timer);(window.supabase&&window.supabase.createClient)?resolve():reject(new Error("Library Supabase tidak termuat"));};
-    sc.onerror=function(){clearTimeout(timer);reject(new Error("Gagal memuat library Supabase dari CDN"));};
+    sc.onload=function(){clearTimeout(timer);(window.supabase&&window.supabase.createClient)?resolve():reject(new Error("Library online tidak termuat"));};
+    sc.onerror=function(){clearTimeout(timer);reject(new Error("Gagal memuat library online"));};
     document.head.appendChild(sc);
   });
 }
@@ -1709,7 +1772,7 @@ function uploadLocalImages(){
 }
 function saveOnline(){
   var btn=$("#adminSaveOnline");
-  if(!supaClient||!supaUser){ toast("⚠️ Login Supabase dulu untuk Simpan Online"); return; }
+  if(!supaClient||!supaUser){ toast("⚠️ Login admin dulu untuk Simpan Online"); return; }
   btn.disabled=true; btn.textContent="☁️ Menyimpan…";
   uploadLocalImages().then(function(failed){
     var payload=clone(state);
@@ -1722,8 +1785,8 @@ function saveOnline(){
     btn.disabled=false; btn.textContent="☁️ Simpan Online";
     supaMode="connected"; supaEmpty=false;
     persistState(true); renderAll(); refreshAdminModeUI();
-    if(failed)toast("☁️ Konten <b>tersimpan online</b>, tapi "+failed+" gambar gagal terunggah ke bucket — periksa bucket "+esc(SUPA_BUCKET)+".",8000);
-    else toast("☁️ Konten <b>tersimpan online</b> di Supabase dan tampil untuk semua pengunjung");
+    if(failed)toast("☁️ Konten <b>tersimpan online</b>, tapi "+failed+" gambar gagal terunggah online — coba Simpan Online lagi.",8000);
+    else toast("☁️ Konten <b>tersimpan online</b> dan tampil untuk semua pengunjung");
   }).catch(function(err){
     btn.disabled=false; btn.textContent="☁️ Simpan Online";
     toast("⛔ Simpan Online gagal: "+esc(err&&err.message?err.message:err)+" — perubahan tetap tersimpan lokal di browser ini.",8000);
@@ -1786,6 +1849,119 @@ initSupabase();
   sc.onload=go; sc.onerror=go;
   setTimeout(go,4000);
   document.head.appendChild(sc);
+})();
+</script>
+
+<script>
+/* Waktu/jam live + Chatbot Tanya Rolas (mandiri, tanpa server) */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id)}
+function nowWIB(){
+  var now=new Date();
+  try{
+    var date=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+    var time=new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(now).replace(/\./g,":");
+    return {date:date,time:time};
+  }catch(e){ return {date:now.toLocaleDateString("id-ID"),time:now.toLocaleTimeString("id-ID")}; }
+}
+function tick(){
+  var w=nowWIB();
+  if($("clock"))$("clock").textContent=w.date+" · "+w.time+" WIB";
+  if($("heroDate"))$("heroDate").textContent=w.date;
+  if($("heroTime"))$("heroTime").textContent=w.time;
+  if($("chatClock"))$("chatClock").textContent=w.time+" WIB";
+}
+tick(); setInterval(tick,1000);
+
+var fab=$("chatFab"),panel=$("chatPanel"),msgs=$("chatMsgs"),chips=$("chatChips"),form=$("chatForm"),input=$("chatInput"),greeted=false;
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function addMsg(text,who){
+  var d=document.createElement("div");
+  d.className="chat-msg "+who;
+  d.innerHTML=esc(text).replace(/\[([^\]]+)\]\((#[a-z]+)\)/g,'<a href="$2">$1</a>');
+  msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
+  return d;
+}
+function domText(id){var el=$(id);var t=el?el.textContent.trim():"";return t;}
+function kontak(){
+  var a=domText("kontakAlamat"),t=domText("kontakTelp"),e=domText("kontakEmail"),j=domText("kontakJam");
+  return "Kontak Interior Rolas:\n📍 Alamat: "+(a||"[belum diisi]")+"\n📞 Telepon/WhatsApp: "+(t||"[belum diisi]")+"\n✉️ Email: "+(e||"[belum diisi]")+"\n🕐 Jam layanan: "+(j||"[belum diisi]")+"\n\nDetailnya juga ada di bagian [Kontak](#kontak).";
+}
+function answer(q){
+  var t=q.toLowerCase();
+  function has(){for(var i=0;i<arguments.length;i++){if(t.indexOf(arguments[i])>-1)return true}return false}
+  if(has("halo","hai","hello","assalamu","selamat pagi","selamat siang","selamat sore","selamat malam"))
+    return "Halo! 👋 Saya Tanya Rolas, asisten website Interior Rolas — Desain Interior & Teknik Furnitur SMK Negeri 12 Surabaya.\n\nSilakan tanya soal jurusan, fasilitas, karya siswa, berita, atau kontak. Bisa juga klik tombol pertanyaan cepat di bawah.";
+  if(has("jam berapa","waktu sekarang","tanggal berapa","hari apa","sekarang jam"))
+    {var w=nowWIB();return "Sekarang "+w.date+", pukul "+w.time+" WIB. 🕐\nJam live juga tampil di bagian atas website.";}
+  if(has("berapa tahun","lama belajar","masa belajar","durasi"))
+    return "Program Desain Interior & Teknik Furnitur di Interior Rolas adalah program pendidikan 4 tahun.\n\nLulusan diarahkan mampu bekerja mandiri sebagai pengawas dan operator, terampil, serta berwirausaha di industri kreatif interior dan furnitur. Lihat [Jurusan](#jurusan).";
+  if(has("belajar apa","kompetensi","materi","autocad","sketchup","kurikulum","pelajaran"))
+    return "Kompetensi utama yang dipelajari antara lain:\n🖥️ AutoCAD 2D & SketchUp\n🎨 Dekorasi\n✏️ Ilustrasi\n🛋️ Interior\n\nBelajarnya dari sketsa dan denah, maket, sampai produk furnitur nyata. Detail tiap bidang ada di tab [Jurusan](#jurusan).";
+  if(has("karier","kerja","lulus","prospek","wirausaha","usaha"))
+    return "Lulusan Interior Rolas diarahkan untuk bekerja mandiri sebagai pengawas dan operator, terampil, serta berwirausaha di industri kreatif interior dan furnitur.\n\nProspek karier lengkapnya bisa dilihat di tab Karier & Wirausaha pada bagian [Jurusan](#jurusan).";
+  if(has("fasilitas","lab","studio","bengkel","perpustakaan","ruang praktik"))
+    return "Fasilitas pendukung belajar ditampilkan di bagian [Fasilitas](#fasilitas) — termasuk studio desain dan ruang praktik furnitur.\n\nCatatan: sebagian data fasilitas masih placeholder dan akan dilengkapi admin dengan data resmi.";
+  if(has("karya","galeri","portofolio","hasil siswa","produk siswa"))
+    return "Karya siswa bisa dilihat di bagian [Karya](#karya). Ada filter kategori dan klik gambar untuk memperbesar. 🎨";
+  if(has("berita","agenda","pengumuman","kegiatan","acara"))
+    return "Berita, pengumuman, dan agenda jurusan ditampilkan di bagian [Berita](#berita). Silakan cek di sana untuk info terbaru.";
+  if(has("kepala jurusan","kajur","sambutan"))
+    return "Sambutan Kepala Jurusan ada di bagian [Profil](#profil). Nama dan foto kepala jurusan masih placeholder — akan diisi admin dengan data resmi.";
+  if(has("visi","misi"))
+    return "Visi dan misi ditampilkan di bagian [Profil](#profil). Rumusannya masih placeholder dan akan diganti rumusan resmi oleh admin.";
+  if(has("profil","tentang","sekolah apa","interior rolas itu"))
+    return "Interior Rolas adalah website jurusan Desain Interior & Teknik Furnitur SMK Negeri 12 Surabaya (interiorolas.sch.id).\n\nProfil lengkapnya ada di bagian [Profil](#profil), bidang belajarnya di [Jurusan](#jurusan).";
+  if(has("alamat","lokasi","di mana","dimana","maps","peta"))
+    return kontak();
+  if(has("kontak","telepon","telp","whatsapp","wa ","email","hubungi","nomor"))
+    return kontak();
+  if(has("jam layanan","jam buka","buka jam","layanan tata usaha"))
+    {var j=domText("kontakJam");return "Jam layanan: "+(j||"[belum diisi]")+"\n\nKalau masih placeholder, artinya admin belum mengisi data resminya. Cek juga bagian [Kontak](#kontak).";}
+  if(has("admin","login","edit web","ubah isi","tambah gambar"))
+    return "Pengelolaan website lewat tombol 🔐 Admin di kanan atas. Admin bisa edit teks, tambah/ganti gambar, galeri, berita, dan kontak.\n\nPIN/password admin hanya untuk pengelola, ya.";
+  if(has("daftar","pendaftaran","masuk sekolah","syarat"))
+    return "Untuk info pendaftaran, silakan hubungi sekolah lewat kontak resmi berikut:\n\n"+kontak();
+  if(has("terima kasih","makasih","thanks","mantap","oke","ok"))
+    return "Sama-sama! 😊 Kalau ada pertanyaan lain soal Interior Rolas, tanya saja.";
+  if(has("jurusan","program","desain interior","furnitur","furniture"))
+    return "Jurusan Desain Interior & Teknik Furnitur adalah program 4 tahun: merancang ruang, membangun furnitur, siap berkarya.\n\nBidangnya: Desain Interior, Teknik Furnitur, Produksi/Finishing, serta Karier & Wirausaha. Lihat tab-tabnya di [Jurusan](#jurusan).";
+  return "Maaf, saya belum paham pertanyaan itu. 🙏\n\nSaya bisa menjawab soal: jurusan & lama belajar, kompetensi (AutoCAD/SketchUp), karier lulusan, fasilitas, karya siswa, berita/agenda, kontak & alamat, serta jam sekarang.\n\nCoba klik salah satu tombol pertanyaan cepat di bawah, atau hubungi kontak resmi di [Kontak](#kontak).";
+}
+var QUICK=["Jurusan ini belajar apa?","Berapa tahun programnya?","Karier lulusannya?","Fasilitasnya apa saja?","Lihat karya siswa","Kontak & alamat","Jam berapa sekarang?"];
+QUICK.forEach(function(q){
+  var b=document.createElement("button");
+  b.type="button"; b.className="chat-chip"; b.textContent=q;
+  b.addEventListener("click",function(){ask(q)});
+  chips.appendChild(b);
+});
+function ask(q){
+  addMsg(q,"user");
+  var typing=document.createElement("div");
+  typing.className="chat-typing"; typing.innerHTML="<i></i><i></i><i></i>";
+  msgs.appendChild(typing); msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(function(){typing.remove();addMsg(answer(q),"bot");},650);
+}
+form.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var q=input.value.trim(); if(!q)return;
+  input.value=""; ask(q);
+});
+msgs.addEventListener("click",function(ev){
+  if(ev.target.tagName==="A"){toggle(false);}
+});
+function toggle(open){
+  panel.classList.toggle("open",open);
+  fab.setAttribute("aria-expanded",open?"true":"false");
+  if(open){
+    if(!greeted){greeted=true;addMsg("Halo! 👋 Saya Tanya Rolas, asisten Interior Rolas.\nMau tanya soal jurusan, fasilitas, karya, berita, atau kontak? Klik pertanyaan cepat di bawah atau tulis sendiri.","bot");}
+    setTimeout(function(){input.focus()},80);
+  }
+}
+fab.addEventListener("click",function(){toggle(!panel.classList.contains("open"))});
+$("chatClose").addEventListener("click",function(){toggle(false);fab.focus();});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&panel.classList.contains("open"))toggle(false);});
 })();
 </script>
 </body>
