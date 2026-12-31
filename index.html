@@ -944,6 +944,18 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
       <button class="btn btn-navy" id="pinSubmit" type="button" style="width:100%">Masuk Dashboard</button>
       <p style="color:var(--muted);font-size:.86rem;margin-top:16px">PIN ini pengaman lokal di browser, bukan keamanan server.</p>
     </div>
+    <div class="login-box" id="recoveryBox" style="display:none">
+      <h3 style="font-size:1.5rem">Buat Password Baru</h3>
+      <p style="color:var(--muted);margin-top:8px">Link reset diterima. Buat password admin baru, minimal 8 karakter.</p>
+      <div style="text-align:left">
+        <label for="newPasswordInput" style="font-weight:800;font-size:.92rem">Password Baru</label>
+        <input id="newPasswordInput" type="password" autocomplete="new-password" placeholder="Password baru" style="font-size:1rem;letter-spacing:normal;text-align:left;margin:8px 0 14px">
+        <label for="confirmPasswordInput" style="font-weight:800;font-size:.92rem">Ulangi Password Baru</label>
+        <input id="confirmPasswordInput" type="password" autocomplete="new-password" placeholder="Ulangi password baru" style="font-size:1rem;letter-spacing:normal;text-align:left;margin:8px 0 16px">
+      </div>
+      <button class="btn btn-navy" id="recoverySubmit" type="button" style="width:100%">Simpan Password Baru</button>
+      <p id="recoveryMsg" role="status" aria-live="polite" style="color:var(--muted);font-size:.9rem;margin-top:16px"></p>
+    </div>
     <div class="admin-layout" id="adminDash" style="display:none">
       <nav class="admin-tabs" id="adminTabs" aria-label="Menu admin"></nav>
       <div class="admin-panel" id="adminPanel"></div>
@@ -1296,6 +1308,13 @@ document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!lb.hidden
 
 /* ===== ADMIN ===== */
 var adminLogged=false, adminTab="beranda", adminDraft={}, editIdx={};
+var recoveryMode=/(?:^|[#&?])type=recovery(?:&|$)/.test((window.location.hash||"")+(window.location.search||""));
+var recoveryError="";
+try{
+  var recoveryParams=new URLSearchParams(String(window.location.hash||"").replace(/^#/,""));
+  recoveryError=recoveryParams.get("error_description")||recoveryParams.get("error")||"";
+  if(recoveryError)recoveryMode=true;
+}catch(e){}
 var ADMIN_TABS=[
   ["beranda","🏠 Beranda"],["profil","🏫 Profil"],["jurusan","🛋️ Jurusan"],["fasilitas","🧰 Fasilitas"],
   ["galeri","🖼️ Galeri"],["berita","📰 Berita"],["kontak","📞 Kontak"],["data","💾 Data"]
@@ -1321,12 +1340,46 @@ var COLLECTIONS={
     img:false,thumb:function(){return ""},main:function(it){return it.title},sub:function(it){return it.day+" "+it.month+" · "+it.desc}}
 };
 
+function showRecovery(){
+  $("#adminLogin").style.display="none";
+  $("#adminDash").style.display="none";
+  $("#recoveryBox").style.display="block";
+  if(recoveryError)$("#recoveryMsg").textContent="Link reset tidak berlaku atau sudah kedaluwarsa. Minta kirim link reset baru, lalu buka link terbaru.";
+  setTimeout(function(){var f=$("#newPasswordInput");if(f)f.focus()},60);
+}
 function openAdmin(){
   var ov=$("#adminOverlay"); ov.hidden=false; ov.classList.add("open");
   document.body.style.overflow="hidden";
   nav.classList.remove("open");
   refreshAdminModeUI();
-  if(adminLogged){showDash();}else{$("#adminLogin").style.display="block";$("#adminDash").style.display="none";setTimeout(function(){var f=(supaClient?$("#emailInput"):$("#pinInput"));if(f)f.focus()},60);}
+  if(recoveryMode){showRecovery();}
+  else if(adminLogged){showDash();}
+  else{$("#recoveryBox").style.display="none";$("#adminLogin").style.display="block";$("#adminDash").style.display="none";setTimeout(function(){var f=(supaClient?$("#emailInput"):$("#pinInput"));if(f)f.focus()},60);}
+}
+function submitRecoveryPassword(){
+  var btn=$("#recoverySubmit"), msg=$("#recoveryMsg");
+  var password=$("#newPasswordInput").value, confirm=$("#confirmPasswordInput").value;
+  if(recoveryError){msg.textContent="Link reset tidak berlaku atau sudah kedaluwarsa. Minta kirim link reset baru, lalu buka link terbaru.";return;}
+  if(!supaClient){msg.textContent="Masih menghubungkan online, tunggu sebentar lalu coba lagi.";return;}
+  if(password.length<8){msg.textContent="Password baru minimal 8 karakter.";$("#newPasswordInput").focus();return;}
+  if(password!==confirm){msg.textContent="Ulangi password baru belum sama.";$("#confirmPasswordInput").focus();return;}
+  btn.disabled=true;btn.textContent="Menyimpan…";msg.textContent="";
+  supaClient.auth.updateUser({password:password}).then(function(res){
+    btn.disabled=false;btn.textContent="Simpan Password Baru";
+    if(res.error||!res.data||!res.data.user){
+      msg.textContent="Password baru gagal disimpan: "+(res.error?res.error.message:"coba buka link reset terbaru");
+      return;
+    }
+    supaUser=res.data.user;adminLogged=true;recoveryMode=false;recoveryError="";
+    $("#newPasswordInput").value="";$("#confirmPasswordInput").value="";
+    $("#recoveryBox").style.display="none";
+    try{window.history.replaceState(null,"",window.location.pathname+window.location.search);}catch(e){}
+    refreshAdminModeUI();showDash();
+    toast("✅ Password admin <b>berhasil diganti</b>");
+  }).catch(function(err){
+    btn.disabled=false;btn.textContent="Simpan Password Baru";
+    msg.textContent="Password baru gagal disimpan: "+(err&&err.message?err.message:err);
+  });
 }
 function closeAdmin(){
   var ov=$("#adminOverlay"); ov.classList.remove("open"); ov.hidden=true;
@@ -1374,10 +1427,13 @@ function tryLogin(){
   }
 }
 $("#pinSubmit").addEventListener("click",tryLogin);
+$("#recoverySubmit").addEventListener("click",submitRecoveryPassword);
+$("#confirmPasswordInput").addEventListener("keydown",function(e){if(e.key==="Enter")submitRecoveryPassword()});
 $("#pinInput").addEventListener("keydown",function(e){if(e.key==="Enter")tryLogin()});
 
 function showDash(){
   $("#adminLogin").style.display="none";
+  $("#recoveryBox").style.display="none";
   $("#adminDash").style.display="grid";
   var tabs=$("#adminTabs"); tabs.innerHTML="";
   ADMIN_TABS.forEach(function(t){
@@ -1798,6 +1854,13 @@ function initSupabase(){
   supaMode="connecting"; refreshAdminModeUI();
   loadSupabaseLib().then(function(){
     supaClient=window.supabase.createClient(SUPA_URL,SUPA_KEY);
+    supaClient.auth.onAuthStateChange(function(event,session){
+      if(event==="PASSWORD_RECOVERY"){
+        recoveryMode=true;recoveryError="";
+        if(session&&session.user)supaUser=session.user;
+        openAdmin();
+      }
+    });
     return supaClient.from("site_content").select("data").eq("id",SUPA_CONTENT_ID).maybeSingle()
       .then(function(res){
         if(res.error)throw res.error;
@@ -1820,6 +1883,10 @@ function initSupabase(){
         return supaClient.auth.getSession().then(function(res){
           var session=res&&res.data?res.data.session:null;
           if(session&&session.user){ supaUser=session.user; adminLogged=true; }
+          if(recoveryMode&&!recoveryError&&!(session&&session.user)){
+            recoveryError="Link reset tidak berlaku atau sudah kedaluwarsa.";
+          }
+          if(recoveryMode)openAdmin();
         }).catch(function(){});
       });
   }).catch(function(){
@@ -1833,6 +1900,7 @@ function initSupabase(){
 renderAll();
 refreshAdminModeUI();
 initSupabase();
+if(recoveryMode)openAdmin();
 }
 </script>
 <script>
