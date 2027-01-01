@@ -159,6 +159,7 @@ nav.main .btn-header{display:none}
 .profil-media h3{color:#fff;margin-top:24px;position:relative;z-index:1}
 .profil-media p{color:#c9d8f5;font-size:.95rem;margin-top:8px;position:relative;z-index:1}
 .sambutan{display:flex;gap:20px;align-items:flex-start}
+.kajur-foto{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:none;border:3px solid var(--green-soft);box-shadow:var(--shadow)}
 .avatar-ph{width:84px;height:84px;border-radius:50%;background:var(--sand);border:2px dashed var(--wood);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:800;color:var(--wood);text-align:center;padding:8px;flex:none;line-height:1.3}
 .check-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:11px}
 .check-list li{display:flex;gap:11px;color:var(--muted)}
@@ -558,11 +559,12 @@ footer.site h4{color:#fff;margin:0 0 16px;font-size:1rem}
       </div>
       <div>
         <div class="card sambutan reveal" style="margin-bottom:22px">
-          <div class="avatar-ph">[Foto Kepala Jurusan]</div>
+          <div class="avatar-ph" id="kajurFotoPh">[Foto Kepala Jurusan]</div>
+          <img class="kajur-foto" id="kajurFoto" alt="Foto Kepala Jurusan" style="display:none">
           <div>
             <h3>Sambutan Kepala Jurusan</h3>
-            <p><span class="ph">[Teks sambutan kepala jurusan akan ditampilkan di sini.]</span></p>
-            <p style="margin-top:12px"><strong><span class="ph">[Nama Kepala Jurusan]</span></strong><br><span class="ph">[NIP / jabatan]</span></p>
+            <p id="kajurIsi"><span class="ph">[Teks sambutan kepala jurusan akan ditampilkan di sini.]</span></p>
+            <p style="margin-top:12px"><strong id="kajurNama"><span class="ph">[Nama Kepala Jurusan]</span></strong><br><span id="kajurJabatan"><span class="ph">[Jabatan / NIP]</span></span></p>
           </div>
         </div>
         <div class="grid-2">
@@ -1058,6 +1060,7 @@ var DEFAULT_STATE={
   visi:"[Rumusan visi resmi sekolah/jurusan akan ditampilkan di sini.]",
   misi:"[Rumusan misi resmi sekolah/jurusan akan ditampilkan di sini.]",
   profilImg:"",
+  sambutanKajur:{nama:"[Nama Kepala Jurusan]",jabatan:"[Jabatan / NIP]",foto:"",isi:"[Teks sambutan kepala jurusan akan ditampilkan di sini.]"},
   jurusanIntro:"Empat kompetensi inti — Komputer (AutoCAD 2D & SketchUp), Dekorasi, Ilustrasi, dan Interior — dipelajari bertahap selama program 4 tahun, dari gambar kerja sampai produk jadi.",
   jurusanDesc:[
     "Merancang ruang yang nyaman, fungsional, dan berkarakter — mulai dari membaca kebutuhan pengguna, membuat denah dan gambar kerja, memilih warna dan material, sampai memvisualisasikan rancangan dalam bentuk 2D dan 3D.",
@@ -1117,6 +1120,8 @@ function normalizeState(data){
   });
   if(!Array.isArray(merged.jurusanDesc))merged.jurusanDesc=clone(DEFAULT_STATE.jurusanDesc);
   for(var i=0;i<4;i++){ if(typeof merged.jurusanDesc[i]!=="string")merged.jurusanDesc[i]=DEFAULT_STATE.jurusanDesc[i]; }
+  if(!merged.sambutanKajur||typeof merged.sambutanKajur!=="object")merged.sambutanKajur=clone(DEFAULT_STATE.sambutanKajur);
+  ["nama","jabatan","foto","isi"].forEach(function(k){ if(typeof merged.sambutanKajur[k]!=="string")merged.sambutanKajur[k]=DEFAULT_STATE.sambutanKajur[k]; });
   if(!merged.kontak||typeof merged.kontak!=="object")merged.kontak=clone(DEFAULT_STATE.kontak);
   ["alamat","telp","email","jam"].forEach(function(k){ if(typeof merged.kontak[k]!=="string")merged.kontak[k]=DEFAULT_STATE.kontak[k]; });
   if(typeof merged.pin!=="string"||!merged.pin)merged.pin=DEFAULT_STATE.pin;
@@ -1177,6 +1182,16 @@ function renderTexts(){
   $("#kontakJam").textContent=state.kontak.jam;
   var pi=$("#profilImg");
   if(state.profilImg){pi.src=state.profilImg;pi.style.display="block";}else{pi.removeAttribute("src");pi.style.display="none";}
+  var kj=state.sambutanKajur||{};
+  $("#kajurIsi").innerHTML=nl2br(kj.isi||DEFAULT_STATE.sambutanKajur.isi);
+  $("#kajurIsi").classList.toggle("ph",String(kj.isi||"").indexOf("[")===0);
+  $("#kajurNama").textContent=kj.nama||DEFAULT_STATE.sambutanKajur.nama;
+  $("#kajurNama").classList.toggle("ph",String(kj.nama||"").indexOf("[")===0);
+  $("#kajurJabatan").textContent=kj.jabatan||DEFAULT_STATE.sambutanKajur.jabatan;
+  $("#kajurJabatan").classList.toggle("ph",String(kj.jabatan||"").indexOf("[")===0);
+  var kf=$("#kajurFoto"), kph=$("#kajurFotoPh");
+  if(kj.foto){kf.src=kj.foto;kf.style.display="block";kph.style.display="none";}
+  else{kf.removeAttribute("src");kf.style.display="none";kph.style.display="flex";}
 }
 
 /* Slider */
@@ -1613,13 +1628,32 @@ function renderAdminPanel(){
     panel=keepPanel;
   }
   else if(adminTab==="profil"){
-    textPanel("Profil","Teks profil, visi, misi, dan foto profil jurusan.",
-      fieldHTML("a_profilLead","Teks pengantar profil",state.profilLead,"textarea")
+    textPanel("Profil","Sambutan Kepala Jurusan, teks profil, visi, misi, dan foto profil jurusan.",
+      '<h3 style="font-size:1.2rem;margin:6px 0 6px">👤 Sambutan Kepala Jurusan</h3><p class="sub">Isi nama, jabatan, foto, dan teks sambutan. Tampil di bagian Profil website. Setelah Simpan Perubahan, klik ☁️ Simpan Online agar tampil untuk semua pengunjung.</p>'
+      +fieldHTML("a_kajurNama","Nama Kepala Jurusan",state.sambutanKajur.nama)
+      +fieldHTML("a_kajurJabatan","Jabatan / NIP",state.sambutanKajur.jabatan)
+      +'<div class="field"><label for="a_kajurFoto">Foto Kepala Jurusan (otomatis dikompres maks 1200px)</label><input id="a_kajurFoto" type="file" accept="image/*"><img class="img-preview" id="a_kajurPreview" alt="Pratinjau foto Kepala Jurusan" style="aspect-ratio:1/1;max-width:180px;border-radius:50%">'
+      +(state.sambutanKajur.foto?'<div style="margin-top:10px"><button class="btn btn-danger btn-sm" type="button" id="a_kajurRemove">Hapus Foto Kepala Jurusan</button></div>':"")+"</div>"
+      +fieldHTML("a_kajurIsi","Isi sambutan Kepala Jurusan",state.sambutanKajur.isi,"textarea")
+      +'<h3 style="font-size:1.2rem;margin:30px 0 14px">🏫 Profil Jurusan</h3>'
+      +fieldHTML("a_profilLead","Teks pengantar profil",state.profilLead,"textarea")
       +fieldHTML("a_visi","Visi",state.visi,"textarea")
       +fieldHTML("a_misi","Misi",state.misi,"textarea")
       +'<div class="field"><label for="a_profilImg">Foto profil jurusan (otomatis dikompres maks 1200px)</label><input id="a_profilImg" type="file" accept="image/*"><img class="img-preview" id="a_profilPreview" alt="Pratinjau foto profil">'
       +(state.profilImg?'<div style="margin-top:10px"><button class="btn btn-danger btn-sm" type="button" id="a_profilRemove">Hapus Foto Profil</button></div>':"")+"</div>",
-      function(){state.profilLead=val("a_profilLead");state.visi=val("a_visi");state.misi=val("a_misi");});
+      function(){state.sambutanKajur.nama=val("a_kajurNama");state.sambutanKajur.jabatan=val("a_kajurJabatan");state.sambutanKajur.isi=val("a_kajurIsi");state.profilLead=val("a_profilLead");state.visi=val("a_visi");state.misi=val("a_misi");});
+    var kprev=$("#a_kajurPreview");
+    if(state.sambutanKajur.foto){kprev.src=state.sambutanKajur.foto;kprev.style.display="block";}
+    $("#a_kajurFoto").addEventListener("change",function(){
+      var f=this.files[0]; if(!f)return;
+      compressImage(f).then(function(data){
+        state.sambutanKajur.foto=data; renderAll();
+        kprev.src=data; kprev.style.display="block";
+        saveLocalAndToast("✅ Foto Kepala Jurusan <b>terpasang</b> — klik Simpan Perubahan lalu ☁️ Simpan Online");
+      }).catch(function(err){toast("⚠️ "+esc(err));});
+    });
+    var krm=$("#a_kajurRemove");
+    if(krm)krm.addEventListener("click",function(){state.sambutanKajur.foto="";renderAll();renderAdminPanel();saveLocalAndToast("🗑️ Foto Kepala Jurusan <b>dihapus</b> — klik ☁️ Simpan Online agar hilang untuk semua pengunjung");});
     var prev=$("#a_profilPreview");
     if(state.profilImg){prev.src=state.profilImg;prev.style.display="block";}
     $("#a_profilImg").addEventListener("change",function(){
@@ -1812,6 +1846,7 @@ function dataUrlToBlob(dataUrl){
 function uploadLocalImages(){
   var refs=[];
   if(typeof state.profilImg==="string"&&state.profilImg.indexOf("data:image/")===0)refs.push([state,"profilImg"]);
+  if(state.sambutanKajur&&typeof state.sambutanKajur.foto==="string"&&state.sambutanKajur.foto.indexOf("data:image/")===0)refs.push([state.sambutanKajur,"foto"]);
   ["slides","fasilitas","galeri","berita"].forEach(function(k){
     state[k].forEach(function(it){ if(typeof it.img==="string"&&it.img.indexOf("data:image/")===0)refs.push([it,"img"]); });
   });
@@ -1976,7 +2011,8 @@ function answer(q){
   if(has("berita","agenda","pengumuman","kegiatan","acara"))
     return "Berita, pengumuman, dan agenda jurusan ditampilkan di bagian [Berita](#berita). Silakan cek di sana untuk info terbaru.";
   if(has("kepala jurusan","kajur","sambutan"))
-    return "Sambutan Kepala Jurusan ada di bagian [Profil](#profil). Nama dan foto kepala jurusan masih placeholder — akan diisi admin dengan data resmi.";
+    {var kj2=state.sambutanKajur||{};var nm=(kj2.nama&&kj2.nama.indexOf("[")!==0)?kj2.nama:"";
+     return "Sambutan Kepala Jurusan ada di bagian [Profil](#profil)."+(nm?" Kepala Jurusan: "+nm+(kj2.jabatan&&kj2.jabatan.indexOf("[")!==0?" — "+kj2.jabatan:"")+".":" Nama dan foto kepala jurusan masih placeholder — akan diisi admin dengan data resmi.");}
   if(has("visi","misi"))
     return "Visi dan misi ditampilkan di bagian [Profil](#profil). Rumusannya masih placeholder dan akan diganti rumusan resmi oleh admin.";
   if(has("profil","tentang","sekolah apa","interior rolas itu"))
